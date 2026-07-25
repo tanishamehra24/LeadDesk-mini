@@ -69,7 +69,7 @@ CREATE TABLE leads (
   id SERIAL PRIMARY KEY,
   name TEXT NOT NULL,
   email TEXT NOT NULL,
-  budget TEXT,
+  budget_range TEXT,
   message TEXT,
   status TEXT NOT NULL DEFAULT 'New' CHECK (status IN ('New', 'Contacted', 'Closed')),
   created_at TIMESTAMP DEFAULT NOW()
