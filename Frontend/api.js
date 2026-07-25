@@ -18,7 +18,7 @@ API.interceptors.response.use(
   (error) => {
     if (error?.response?.status === 401) {
       localStorage.removeItem("adminToken");
-      window.location.href = "/admin/login";
+      window.location.href = "/admin";
     }
     return Promise.reject(error);
   },
@@ -28,5 +28,6 @@ export default API;
 
 export const submitLead = (data) => API.post("/leads", data);
 export const login = (data) => API.post("/auth/login", data);
-export const getLeads = (params) => API.get("/leads", { params });
-export const updateStatus = (id, status) => API.patch(`/leads/${id}/status`, {status});
+export const getLeads = (params) => API.get("/leads", {params});
+export const updateStatus = (id, status) =>
+  API.patch(`/leads/${id}/status`, {status});
