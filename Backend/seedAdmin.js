@@ -3,8 +3,8 @@ const bcrypt = require("bcryptjs");
 const pool = require("./DB/db");
 
 async function seed() {
-  const email = "admin123@gmail.com";
-  const plainPassword = "admin123";
+  const email = process.env.ADMIN_EMAIL;;
+  const plainPassword = process.env.ADMIN_PASSWORD;;
 
   const hash = await bcrypt.hash(plainPassword, 10);
 
