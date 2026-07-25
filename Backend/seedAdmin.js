@@ -3,10 +3,8 @@ const bcrypt = require("bcryptjs");
 const pool = require("./DB/db");
 
 async function seed() {
-  const email =process.env.ADMIN_EMAIL;;
-  const plainPassword =process.env.ADMIN_PASSWORD;;
-  console.log("Seeding with:", JSON.stringify(email), JSON.stringify(plainPassword));
-
+  const email = process.env.ADMIN_EMAIL;
+  const plainPassword = process.env.ADMIN_PASSWORD;
   const hash = await bcrypt.hash(plainPassword, 10);
 
   await pool.query(

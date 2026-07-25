@@ -24,11 +24,6 @@ router.post("/login", async (req, res) => {
     //show error if it is not returned
     return res.status(401).json({error: "Invalid email or password"});
   }
-  console.log(
-    "Login attempt:",
-    JSON.stringify(email),
-    JSON.stringify(password),
-  );
   //compare input password with the hashed password in admin table
   const passwordMatch = await bcrypt.compare(password, admin.password_hash);
   if (!passwordMatch) {
