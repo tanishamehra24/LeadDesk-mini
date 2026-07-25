@@ -138,7 +138,7 @@ const AdminDashboard = () => {
                       {lead.email}
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap text-slate-600">
-                      {lead.budget}
+                      {lead.budget_range}
                     </td>
                     <td className="px-4 py-3 text-slate-600 max-w-xs truncate">
                       {lead.message}
